@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sales Summary</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        h1 {
+            color: #0056b3;
+            text-align: center;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+    <h1 id="total-sales">Loading Sales Data...</h1>
+
+    <script>
+        const csvData = `product,sales
+Widget A,152.40
+Widget B,87.25
+Widget C,312.10`;
+
+        function calculateTotalSales(csvString) {
+            let total = 0;
+            const rows = csvString.trim().split('\n');
+
+            // Skip the header row
+            rows.shift();
+
+            for (const row of rows) {
+                const columns = row.split(',');
+                // Assuming sales is the second column (index 1)
+                const salesValue = parseFloat(columns[1]);
+                if (!isNaN(salesValue)) {
+                    total += salesValue;
+                }
+            }
+            return total;
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const totalSales = calculateTotalSales(csvData);
+            const totalSalesElement = document.getElementById('total-sales');
+            if (totalSalesElement) {
+                totalSalesElement.textContent = `Total Sales: $${totalSales.toFixed(2)}`;
+            }
+        });
+    </script>
+</body>
+</html>
